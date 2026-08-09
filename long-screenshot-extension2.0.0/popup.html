@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>PageSnap 长截图</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        width: 320px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #f8fafc;
+        color: #1e293b;
+      }
+      header {
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        color: #fff;
+        padding: 20px 20px 18px;
+      }
+      header h1 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      header h1 .logo {
+        width: 24px; height: 24px;
+        background: linear-gradient(135deg, #4A90D9, #67B8F0);
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+      }
+      header p {
+        font-size: 12px;
+        color: rgba(255,255,255,0.65);
+      }
+      .content { padding: 16px 20px 20px; }
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        background: #eef2ff;
+        border-radius: 8px;
+        font-size: 12px;
+        margin-bottom: 14px;
+        color: #3730a3;
+      }
+      .status .dot {
+        width: 8px; height: 8px;
+        border-radius: 50%;
+        background: #4A90D9;
+      }
+      .status.warning { background: #fef3c7; color: #92400e; }
+      .status.warning .dot { background: #f59e0b; }
+      .btn {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        margin-bottom: 10px;
+      }
+      .btn:last-of-type { margin-bottom: 0; }
+      .btn-primary {
+        background: linear-gradient(135deg, #4A90D9, #357ABD);
+        color: #fff;
+      }
+      .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(74,144,217,0.35); }
+      .btn-secondary {
+        background: #fff;
+        color: #357ABD;
+        border: 1px solid #4A90D9;
+      }
+      .btn-secondary:hover { background: #eef2ff; }
+      .hint {
+        margin-top: 12px;
+        font-size: 11px;
+        color: #64748b;
+        text-align: center;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1><span class="logo">◧</span> PageSnap</h1>
+      <p>网页长截图 · 一键拼接高清长图</p>
+    </header>
+    <div class="content">
+      <div id="status" class="status"><span class="dot"></span><span id="statusText">正在检测当前页面…</span></div>
+      <button id="captureBtn" class="btn btn-primary">截图整页网页</button>
+      <button id="customBtn" class="btn btn-secondary">自定义范围截图</button>
+      <p class="hint">
+        整页：从顶部截到底部。<br />
+        自定义：点击后在页面拖动两条横线，圈出要截的内容范围。
+      </p>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
